@@ -116,6 +116,31 @@
   grid-template-columns: minmax(200px, min(var(--drawing-width), calc(100% - 180px))) minmax(142px, 1fr);
 }
 
+/*
+ * 隔离策略：侧图是独立的右侧画幅通道，轨道定宽、位置固定，
+ * 不再随 --drawing-width 伸缩或平移；内图框宽度只改变主版心通道内的
+ * 内层盒（.primary-plate / .drawing-frame），并在其中完成换排。
+ * 流式策略仍沿用上面的联动轨道，侧图随内图框一起重排。
+ */
+.survey-frame[data-policy="contained"] {
+  --side-lane: 280px;
+}
+
+.survey-frame[data-policy="contained"] .plate-columns {
+  grid-template-columns: minmax(0, 1fr) var(--side-lane);
+}
+
+.survey-frame[data-policy="contained"] .primary-plate {
+  justify-self: start;
+  /* 请求宽度生效，但绝不超出本通道：滑块拉到极值时内图框在区内收敛换排，
+     而不是侵入固定的侧图通道（614 px 在默认 940 px 外框下仍为精确宽度）。 */
+  width: min(var(--drawing-width), 100%);
+}
+
+.survey-frame[data-policy="contained"] .side-plate {
+  width: 100%;
+}
+
 .primary-slot {
   width: 100%;
 }

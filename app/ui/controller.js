@@ -98,7 +98,7 @@ export class Desk {
 
   async runTrial(protocol) {
     if (this.runner.running) return;
-    this.trials.showSteps([]);
+    this.trials.beginRun(protocol.id);
     setText(this.trials.progress, "正在运行");
     const pending = this.runner.run(protocol);
     this.controls.update(this.workspace, true);

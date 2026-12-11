@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/model.test.mjs",
-    "test:browser": "node --test tests/chromium.test.mjs"
+    "test": "node --test tests/model.test.mjs tests/containment.test.mjs",
+    "test:browser": "node --test tests/chromium.test.mjs tests/containment-browser.test.mjs"
   }
 }

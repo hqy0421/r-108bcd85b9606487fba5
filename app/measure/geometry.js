@@ -100,3 +100,31 @@ export function changedBoxes(previous, current) {
   }
   return moved;
 }
+
+// Full per-region box deltas, including placement (x/y) as well as size.
+// The side section view can be pushed sideways without any size change, so
+// containment checks need this richer record than changedBoxes provides.
+export function boxShifts(previous, current) {
+  const shifts = [];
+  if (!previous || !current) return shifts;
+  for (const name of current.regions.keys()) {
+    const before = previous.regions.get(name)?.visual;
+    const after = current.regions.get(name)?.visual;
+    if (!before || !after) continue;
+    const shift = {
+      name,
+      x: round(after.x - before.x, 2),
+      y: round(after.y - before.y, 2),
+      width: round(after.width - before.width, 2),
+      height: round(after.height - before.height, 2)
+    };
+    if (shift.x !== 0 || shift.y !== 0 || shift.width !== 0 || shift.height !== 0) {
+      shifts.push(shift);
+    }
+  }
+  return shifts;
+}
+
+export function shiftBeyondTolerance(shift, tolerance) {
+  return ["x", "y", "width", "height"].some(axis => Math.abs(shift[axis] ?? 0) > tolerance);
+}

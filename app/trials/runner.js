@@ -1,6 +1,7 @@
 import { nextFrame } from "../core/dom.js";
 import { round } from "../core/numbers.js";
-import { changedBoxes, takeGeometry } from "../measure/geometry.js";
+import { boxShifts, changedBoxes, takeGeometry } from "../measure/geometry.js";
+import { assessSideGuard } from "./containment.js";
 import { prepareSteps, summarizeSteps } from "./protocol.js";
 
 export class TrialRunner {
@@ -46,7 +47,8 @@ export class TrialRunner {
       ...context,
       id: ++this.sequence,
       steps,
-      summary: summarizeSteps(steps)
+      summary: summarizeSteps(steps),
+      guard: assessSideGuard(steps, { protocol: protocol.id, policy: context.policy })
     };
   }
 
@@ -74,6 +76,7 @@ export class TrialRunner {
     const readMs = performance.now() - start;
     const frameEnd = await nextFrame();
     const changed = changedBoxes(previous, current);
+    const shifts = boxShifts(previous, current);
     const actual = current.regions.get(protocol.range === "annotation" ? "annotations" :
       protocol.range === "drawing" ? "drawing" : "frame").visual;
     return {
@@ -84,6 +87,7 @@ export class TrialRunner {
         readMs: round(readMs, 2),
         frameMs: round(frameEnd - frameStart, 2),
         changed,
+        shifts,
         cue: current.cue
       }
     };
