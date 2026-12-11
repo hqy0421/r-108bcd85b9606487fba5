@@ -1,0 +1,198 @@
+.proof-panel {
+  min-width: 0;
+  padding: .9rem 1rem;
+}
+
+.proof-header {
+  align-items: start;
+  justify-content: space-between;
+}
+
+.proof-summary,
+.proof-status {
+  color: var(--muted);
+  font-size: .8rem;
+  margin-top: .2rem;
+}
+
+.proof-status {
+  color: var(--teal-dark);
+}
+
+.proof-render {
+  background: #dfe9e5;
+  border: 1px solid #cedbd6;
+  overflow: auto;
+  padding: 18px;
+}
+
+.paper-document {
+  background: white;
+  border: 1px solid #a9bcb6;
+  color: #202f2b;
+  display: grid;
+  gap: 3mm;
+  margin: 0 auto;
+  min-height: 255mm;
+  padding: 13mm 11mm;
+  position: relative;
+  width: 186mm;
+}
+
+.paper-header {
+  align-items: start;
+  border-bottom: 1px solid #8fa49c;
+  display: flex;
+  gap: 2mm 6mm;
+  justify-content: space-between;
+  padding-bottom: 3mm;
+}
+
+.paper-header h2 {
+  font-size: 16pt;
+  margin: 1mm 0;
+}
+
+.paper-header p {
+  color: #425d55;
+  font-size: 9pt;
+}
+
+.proof-kicker {
+  color: #2c6358;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.print-facts {
+  display: grid;
+  font-size: 8.5pt;
+  gap: 1mm 2.5mm;
+  grid-template-columns: max-content max-content;
+}
+
+.print-facts dt {
+  color: #415f55;
+}
+
+.paper-region {
+  border: 1px solid #adc1b8;
+  padding: 3mm;
+}
+
+.paper-region-heading {
+  align-items: baseline;
+  display: flex;
+  gap: 3mm;
+  margin-bottom: 2mm;
+}
+
+.paper-region-heading span {
+  color: #286353;
+  font-family: var(--measure);
+  font-size: 8pt;
+}
+
+.paper-region h3 {
+  font-size: 12pt;
+}
+
+.paper-region .plot {
+  border: 1px solid #cad8d1;
+  height: 41mm;
+  max-width: 100%;
+}
+
+.paper-region .plot-side {
+  height: 33mm;
+}
+
+.print-notes {
+  font-size: 8.5pt;
+  margin-top: 2mm;
+}
+
+.print-notes tr {
+  border-bottom: 1px solid #d6e1db;
+}
+
+.print-notes th,
+.print-notes td {
+  padding: 1.45mm 2mm;
+}
+
+.paper-footer {
+  align-self: end;
+  border-top: 1px solid #8fa49c;
+  color: #3f584e;
+  display: flex;
+  font-size: 8pt;
+  gap: 2.5mm;
+  justify-content: space-between;
+  padding: 2mm 0;
+}
+
+.register {
+  border: 1px solid #3a4c43;
+  height: 3mm;
+  pointer-events: none;
+  position: absolute;
+  width: 3mm;
+}
+
+.register-top {
+  border-bottom: 0;
+  border-right: 0;
+  left: 6mm;
+  top: 7mm;
+}
+
+.register-bottom {
+  border-left: 0;
+  border-top: 0;
+  bottom: 7mm;
+  right: 6mm;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  :root {
+    background: white;
+  }
+
+  .desk-bar,
+  .desk > :not(.proof-host),
+  .proof-header {
+    display: none;
+  }
+
+  .desk,
+  .proof-host,
+  .proof-panel,
+  .proof-render {
+    border: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .proof-render {
+    overflow: visible;
+  }
+
+  .paper-document {
+    border: 0;
+    margin: 0;
+    print-color-adjust: exact;
+  }
+
+  .paper-region,
+  .paper-header {
+    break-inside: avoid;
+  }
+}

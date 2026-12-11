@@ -1,0 +1,114 @@
+:root {
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #182b37;
+  background: #eef2f1;
+  color-scheme: light;
+  --navy: #132936;
+  --ink: #182b37;
+  --muted: #4a6570;
+  --faint: #6b8188;
+  --line: #d1dcdb;
+  --panel: #fffefa;
+  --teal: #176a62;
+  --teal-dark: #124d47;
+  --orange: #8f4b1d;
+  --soft-teal: #e7f0ed;
+  --soft-amber: #fbf1df;
+  --grid-line: #c9ddd8;
+  --measure: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --focus: #2b8679;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 340px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.3;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+select,
+[type="range"] {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: wait;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+button[hidden],
+section[hidden] {
+  display: none;
+}
+
+a {
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  padding: .48rem .4rem;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+}
+
+.table-numerical {
+  font-family: var(--measure);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+td.table-numerical,
+.steps-table th {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a, input, select) {
+    transition: background-color .12s, color .12s, border-color .12s;
+  }
+}
